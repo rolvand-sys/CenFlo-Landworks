@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@source not "../docs";
+@source not "../dist";
+
+:root {
+  /* Primary: Balanced Meadow Green derived from CenFlo Landworks Logo (#77A249 darkened for crisp white text contrast) */
+  --cv-primary: #4F772D;
+  --cv-primary-dark: #3C5C22;
+  --cv-primary-ink: #35531D;
+
+  /* Secondary: Exact Logo Meadow Green (#77A249) + Cobalt Blue (#0B3E8F) */
+  --cv-blue: #0B3E8F;
+  --cv-blue-light: #6DA4F2;
+  --cv-gold: #77A249;
+  --cv-gold-light: #9CC966;
+  --cv-gold-ink: #35531D;
+  --cv-green: #4F772D;
+  --cv-green-dark: #3C5C22;
+  --cv-accent: #77A249;
+  --cv-accent-light: #EEF4E7;
+  --cv-gray: #4A5247;
+  --cv-sage: #77A249;
+  --cv-sage-soft: #EEF4E7;
+  --cv-light-green: #9CC966;
+
+  /* Deep Charcoal Surfaces matching CenFlo Landworks emblem lettering */
+  --cv-dark-surface: #151715;
+  --cv-dark-card: #1F221F;
+
+  /* Clean Off-White Surfaces */
+  --cv-canvas: #F6F8F5;
+  --cv-surface: #FFFFFF;
+  --cv-border: #D6DDD2;
+  --cv-ink: #151715;
+  --cv-muted: #4A5247;
+}
+
+@theme {
+  --font-display: "PT Serif", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--cv-canvas);
+    color: var(--cv-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.wood-grain-band {
+  background-color: var(--cv-dark-surface);
+  background-image:
+    radial-gradient(ellipse at 14% 18%, rgba(119, 162, 73, 0.22) 0%, transparent 56%),
+    radial-gradient(ellipse at 86% 80%, rgba(11, 62, 143, 0.18) 0%, transparent 54%);
+}
+
+@keyframes voiceBar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #151715 !important;
+  }
+}
+
